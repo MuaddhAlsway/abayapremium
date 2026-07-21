@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Register GSAP ScrollTrigger
     gsap.registerPlugin(ScrollTrigger);
     
+    // Initialize loading screen
+    initLoadingScreen();
+    
     // Initialize all animations
     initHeader();
     initHeroAnimations();
@@ -16,6 +19,28 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initFormInteractions();
 });
+
+/* ============================================
+   LOADING SCREEN
+   ============================================ */
+function initLoadingScreen() {
+    const loadingScreen = document.getElementById('loadingScreen');
+    
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            loadingScreen.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }, 1800);
+    });
+    
+    // Fallback - hide after 3 seconds even if load event doesn't fire
+    setTimeout(() => {
+        if (!loadingScreen.classList.contains('hidden')) {
+            loadingScreen.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    }, 3000);
+}
 
 /* ============================================
    HEADER SCROLL EFFECT

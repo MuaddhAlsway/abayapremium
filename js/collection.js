@@ -3,11 +3,31 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initLoadingScreen();
     initHeader();
     initFilters();
     initProductHover();
     initAnimations();
 });
+
+/* Loading Screen */
+function initLoadingScreen() {
+    const loadingScreen = document.getElementById('loadingScreen');
+    
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            loadingScreen.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }, 1800);
+    });
+    
+    setTimeout(() => {
+        if (!loadingScreen.classList.contains('hidden')) {
+            loadingScreen.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    }, 3000);
+}
 
 /* Header */
 function initHeader() {
