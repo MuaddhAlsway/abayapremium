@@ -1,0 +1,12 @@
+{
+  "name": "ayrah-luxury-abaya",
+  "version": "1.0.0",
+  "description": "AYRAH Luxury Abaya House - Premium Landing Page",
+  "scripts": {
+    "dev": "live-server --port=3002 --open",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
